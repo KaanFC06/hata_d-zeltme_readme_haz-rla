@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eğitim Merkezi Rezervasyon Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Eğitim Merkezi Rezervasyon</div>
+      <nav id="navMenu" class="nav hidden">
+        <button type="button" class="nav-btn active" data-screen="homeScreen">Ana Sayfa</button>
+        <button type="button" class="nav-btn" data-screen="centersScreen">Merkezler</button>
+        <button type="button" class="nav-btn" data-screen="reservationScreen">Rezervasyon</button>
+        <button type="button" class="nav-btn" data-screen="myReservationsScreen">
+          Rezervasyonlarım (<span id="resCount">0</span>)
+        </button>
+      </nav>
+      <div id="userArea" class="user-area hidden">
+        <span id="activeUserLabel"></span>
+        <button type="button" id="logoutBtn" class="btn btn-outline">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- GÜN 27: LOGIN EKRANI -->
+    <section id="loginScreen" class="card auth-card">
+      <h1>Öğrenci / Kullanıcı Girişi</h1>
+      <p class="muted">Demo giriş için örnek bir kullanıcı adı ve şifre gir (ör. <code>ogrenci</code> / <code>1234</code>).</p>
+      <form id="loginForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="usernameInput">Kullanıcı Adı</label>
+          <input type="text" id="usernameInput" placeholder="ör. ogrenci" required />
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Şifre</label>
+          <input type="password" id="passwordInput" placeholder="••••" required />
+        </div>
+        <p id="loginError" class="error-text"></p>
+        <button type="submit" class="btn btn-primary">Giriş Yap</button>
+      </form>
+    </section>
+
+    <!-- GÜN 27: ANA SAYFA -->
+    <section id="homeScreen" class="screen hidden">
+      <div class="card hero">
+        <h1>Hoş Geldin, <span id="welcomeUser"></span>!</h1>
+        <p>Eğitim merkezlerinin kontenjanlarını inceleyebilir, istediğin tarih ve seans için kolayca rezervasyon oluşturabilirsin.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-jump="centersScreen">Merkezleri İncele</button>
+          <button type="button" class="btn btn-secondary" data-jump="reservationScreen">Yeni Rezervasyon Yap</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-box">
+          <span class="stat-label">Toplam Merkez</span>
+          <strong id="statCenters" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-box">
+          <span class="stat-label">Kayıtlı Rezervasyonum</span>
+          <strong id="statReservations" class="stat-value">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜN 28: MERKEZ LİSTESİ -->
+    <section id="centersScreen" class="screen hidden">
+      <div class="section-head">
+        <h2>Eğitim Merkezleri</h2>
+        <p class="muted">Kapasite ve oturum bilgilerini inceleyip merkez seçerek rezervasyona geçebilirsin.</p>
+      </div>
+      <div id="centersList" class="cards-grid"></div>
+    </section>
+
+    <!-- GÜN 29: REZERVASYON FORMU -->
+    <section id="reservationScreen" class="screen hidden">
+      <div class="card form-card">
+        <h2>Yeni Rezervasyon Oluştur</h2>
+        <form id="reservationForm" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="centerSelect">Eğitim Merkezi</label>
+            <select id="centerSelect" required>
+              <option value="">Merkez seçiniz...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dateInput">Tarih</label>
+            <input type="date" id="dateInput" required />
+          </div>
+
+          <div class="form-group">
+            <label for="sessionSelect">Saat / Oturum</label>
+            <select id="sessionSelect" required>
+              <option value="">Oturum seçiniz...</option>
+              <option value="09:00 - 11:00">09:00 - 11:00</option>
+              <option value="11:30 - 13:30">11:30 - 13:30</option>
+              <option value="14:00 - 16:00">14:00 - 16:00</option>
+              <option value="16:30 - 18:30">16:30 - 18:30</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="noteInput">Not (İsteğe Bağlı)</label>
+            <input type="text" id="noteInput" placeholder="Çalışma alanı veya konu notu" />
+          </div>
+
+          <p id="reservationFeedback" class="feedback-text"></p>
+          <button type="submit" class="btn btn-primary">Rezervasyonu Kaydet</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- GÜN 29: REZERVASYONLARIM -->
+    <section id="myReservationsScreen" class="screen hidden">
+      <div class="section-head">
+        <h2>Rezervasyonlarım</h2>
+        <p class="muted">Tarayıcı <code>localStorage</code> üzerinde saklanan rezervasyonların aşağıda listelenir.</p>
+      </div>
+      <div id="reservationsList" class="reservations-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
